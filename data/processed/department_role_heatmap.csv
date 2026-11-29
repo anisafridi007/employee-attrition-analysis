@@ -1,0 +1,12 @@
+Department,JobRole,total_employees,leavers,attrition_rate,overtime_share,avg_monthly_income,avg_tenure_years,attrition_rate_pct,overtime_share_pct
+Sales,Sales Representative,83,33,0.39759036144578314,0.2891566265060241,2626.0,2.9,39.8,28.9
+Research & Development,Laboratory Technician,259,62,0.23938223938223938,0.23938223938223938,3237.0,5.0,23.9,23.9
+Human Resources,Human Resources,52,12,0.23076923076923078,0.25,4236.0,5.3,23.1,25.0
+Sales,Sales Executive,326,57,0.17484662576687116,0.2883435582822086,6924.0,7.5,17.5,28.8
+Research & Development,Research Scientist,292,47,0.16095890410958905,0.3321917808219178,3240.0,5.1,16.1,33.2
+Research & Development,Manufacturing Director,145,10,0.06896551724137931,0.2689655172413793,7295.0,7.6,6.9,26.9
+Research & Development,Healthcare Representative,131,9,0.06870229007633588,0.2824427480916031,7529.0,8.4,6.9,28.2
+Research & Development,Manager,54,3,0.05555555555555555,0.24074074074074073,17130.0,13.5,5.6,24.1
+Sales,Manager,37,2,0.05405405405405406,0.2702702702702703,16987.0,15.2,5.4,27.0
+Research & Development,Research Director,80,2,0.025,0.2875,16034.0,10.9,2.5,28.7
+Human Resources,Manager,11,0,0.0,0.36363636363636365,18089.0,16.3,0.0,36.4

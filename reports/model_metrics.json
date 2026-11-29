@@ -1,0 +1,267 @@
+{
+  "headline_kpis": {
+    "total_employees": 1470,
+    "total_leavers": 237,
+    "active_employees": 1233,
+    "overall_attrition_pct": 16.1,
+    "overtime_attrition_pct": 30.5,
+    "non_overtime_attrition_pct": 10.4,
+    "q1_overtime_attrition_pct": 58.5,
+    "q1_non_overtime_attrition_pct": 17.5,
+    "q1_income_cutoff": 2911.0,
+    "avg_monthly_income": 6503.0,
+    "avg_age": 36.9,
+    "avg_tenure_years": 7.0,
+    "workforce_overtime_pct": 28.3
+  },
+  "income_thresholds": {
+    "q25": 2911.0,
+    "q50": 4919.0,
+    "q75": 8379.0
+  },
+  "holdout_metrics": {
+    "test_size_rows": 294,
+    "test_leavers": 47,
+    "roc_auc": 0.8032,
+    "pr_auc": 0.5612,
+    "recall_leavers": 0.6383,
+    "precision_leavers": 0.3488,
+    "f1_leavers": 0.4511,
+    "specificity_retained": 0.7733,
+    "accuracy": 0.7517,
+    "confusion_matrix": {
+      "tn": 191,
+      "fp": 56,
+      "fn": 17,
+      "tp": 30
+    }
+  },
+  "cv_metrics": {
+    "cv_folds": 5,
+    "roc_auc_mean": 0.8243,
+    "roc_auc_std": 0.0231,
+    "recall_mean": 0.7131,
+    "precision_mean": 0.3643,
+    "f1_mean": 0.4818
+  },
+  "threshold_sensitivity": [
+    {
+      "threshold": 0.3,
+      "flagged_count": 134,
+      "flagged_pct": 45.6,
+      "recall_leavers": 0.8085,
+      "precision_leavers": 0.2836,
+      "f1_leavers": 0.4199
+    },
+    {
+      "threshold": 0.4,
+      "flagged_count": 106,
+      "flagged_pct": 36.1,
+      "recall_leavers": 0.7872,
+      "precision_leavers": 0.3491,
+      "f1_leavers": 0.4837
+    },
+    {
+      "threshold": 0.5,
+      "flagged_count": 86,
+      "flagged_pct": 29.3,
+      "recall_leavers": 0.6383,
+      "precision_leavers": 0.3488,
+      "f1_leavers": 0.4511
+    },
+    {
+      "threshold": 0.6,
+      "flagged_count": 62,
+      "flagged_pct": 21.1,
+      "recall_leavers": 0.5745,
+      "precision_leavers": 0.4355,
+      "f1_leavers": 0.4954
+    },
+    {
+      "threshold": 0.7,
+      "flagged_count": 41,
+      "flagged_pct": 13.9,
+      "recall_leavers": 0.4468,
+      "precision_leavers": 0.5122,
+      "f1_leavers": 0.4773
+    }
+  ],
+  "top_risk_increasing_features": [
+    {
+      "feature": "JobRole_Sales Representative",
+      "coefficient": 0.9854,
+      "odds_ratio": 2.6788,
+      "direction": "Increases Risk"
+    },
+    {
+      "feature": "OverTime_Yes",
+      "coefficient": 0.7973,
+      "odds_ratio": 2.2195,
+      "direction": "Increases Risk"
+    },
+    {
+      "feature": "JobRole_Laboratory Technician",
+      "coefficient": 0.7798,
+      "odds_ratio": 2.1811,
+      "direction": "Increases Risk"
+    },
+    {
+      "feature": "BusinessTravel_Travel_Frequently",
+      "coefficient": 0.7643,
+      "odds_ratio": 2.1475,
+      "direction": "Increases Risk"
+    },
+    {
+      "feature": "JobRole_Human Resources",
+      "coefficient": 0.7542,
+      "odds_ratio": 2.1258,
+      "direction": "Increases Risk"
+    },
+    {
+      "feature": "YearsAtCompany",
+      "coefficient": 0.7073,
+      "odds_ratio": 2.0284,
+      "direction": "Increases Risk"
+    },
+    {
+      "feature": "EducationField_Technical Degree",
+      "coefficient": 0.6571,
+      "odds_ratio": 1.9293,
+      "direction": "Increases Risk"
+    },
+    {
+      "feature": "MaritalStatus_Single",
+      "coefficient": 0.5918,
+      "odds_ratio": 1.8072,
+      "direction": "Increases Risk"
+    },
+    {
+      "feature": "YearsSinceLastPromotion",
+      "coefficient": 0.5105,
+      "odds_ratio": 1.6661,
+      "direction": "Increases Risk"
+    },
+    {
+      "feature": "NumCompaniesWorked",
+      "coefficient": 0.4122,
+      "odds_ratio": 1.5101,
+      "direction": "Increases Risk"
+    }
+  ],
+  "top_risk_reducing_features": [
+    {
+      "feature": "JobRole_Research Director",
+      "coefficient": -1.197,
+      "odds_ratio": 0.3021,
+      "direction": "Reduces Risk"
+    },
+    {
+      "feature": "BusinessTravel_Non-Travel",
+      "coefficient": -0.9511,
+      "odds_ratio": 0.3863,
+      "direction": "Reduces Risk"
+    },
+    {
+      "feature": "OverTime_No",
+      "coefficient": -0.9308,
+      "odds_ratio": 0.3942,
+      "direction": "Reduces Risk"
+    },
+    {
+      "feature": "MaritalStatus_Divorced",
+      "coefficient": -0.6437,
+      "odds_ratio": 0.5253,
+      "direction": "Reduces Risk"
+    },
+    {
+      "feature": "JobRole_Healthcare Representative",
+      "coefficient": -0.6272,
+      "odds_ratio": 0.5341,
+      "direction": "Reduces Risk"
+    },
+    {
+      "feature": "JobRole_Manager",
+      "coefficient": -0.6029,
+      "odds_ratio": 0.5472,
+      "direction": "Reduces Risk"
+    },
+    {
+      "feature": "YearsWithCurrManager",
+      "coefficient": -0.5373,
+      "odds_ratio": 0.5843,
+      "direction": "Reduces Risk"
+    },
+    {
+      "feature": "YearsInCurrentRole",
+      "coefficient": -0.5047,
+      "odds_ratio": 0.6037,
+      "direction": "Reduces Risk"
+    },
+    {
+      "feature": "EducationField_Life Sciences",
+      "coefficient": -0.4606,
+      "odds_ratio": 0.6309,
+      "direction": "Reduces Risk"
+    },
+    {
+      "feature": "Department_Human Resources",
+      "coefficient": -0.4437,
+      "odds_ratio": 0.6416,
+      "direction": "Reduces Risk"
+    }
+  ],
+  "retention_segments": [
+    {
+      "InterventionSegment": "Priority 1: Q1 Pay Review + Overtime Cap",
+      "total_employees": 106,
+      "active_employees": 44,
+      "historical_leavers": 62,
+      "historical_attrition_pct": 58.5,
+      "active_high_or_critical": 31,
+      "avg_monthly_income": 2362.0,
+      "replacement_cost_per_exit_usd": 14172.0,
+      "baseline_expected_active_exits": 25.7,
+      "projected_avoided_exits": 11.7,
+      "projected_gross_savings_usd": 166219.0
+    },
+    {
+      "InterventionSegment": "Priority 3: Overtime Cap & Workload Rebalance",
+      "total_employees": 310,
+      "active_employees": 245,
+      "historical_leavers": 65,
+      "historical_attrition_pct": 21.0,
+      "active_high_or_critical": 101,
+      "avg_monthly_income": 7980.0,
+      "replacement_cost_per_exit_usd": 47880.0,
+      "baseline_expected_active_exits": 51.4,
+      "projected_avoided_exits": 17.4,
+      "projected_gross_savings_usd": 832865.0
+    },
+    {
+      "InterventionSegment": "Priority 2: Q1 Pay Review Only",
+      "total_employees": 263,
+      "active_employees": 217,
+      "historical_leavers": 46,
+      "historical_attrition_pct": 17.5,
+      "active_high_or_critical": 50,
+      "avg_monthly_income": 2351.0,
+      "replacement_cost_per_exit_usd": 14106.0,
+      "baseline_expected_active_exits": 38.0,
+      "projected_avoided_exits": 5.4,
+      "projected_gross_savings_usd": 76525.0
+    },
+    {
+      "InterventionSegment": "Baseline: Non-Q1 & No Overtime",
+      "total_employees": 791,
+      "active_employees": 727,
+      "historical_leavers": 64,
+      "historical_attrition_pct": 8.1,
+      "active_high_or_critical": 114,
+      "avg_monthly_income": 7859.0,
+      "replacement_cost_per_exit_usd": 47154.0,
+      "baseline_expected_active_exits": 58.9,
+      "projected_avoided_exits": 0.0,
+      "projected_gross_savings_usd": 0.0
+    }
+  ]
+}

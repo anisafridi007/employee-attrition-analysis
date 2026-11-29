@@ -1,0 +1,78 @@
+{
+  "name": "HR Attrition Executive Theme",
+  "dataColors": [
+    "#1E3A5F",
+    "#DC2626",
+    "#0D9488",
+    "#D97706",
+    "#3B82F6",
+    "#64748B",
+    "#7C3AED",
+    "#059669"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#1E3A5F",
+  "good": "#0D9488",
+  "neutral": "#D97706",
+  "bad": "#DC2626",
+  "maximum": "#DC2626",
+  "center": "#FDE68A",
+  "minimum": "#ECFDF5",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#0F172A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 26,
+      "color": "#1E3A5F"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10.5,
+      "color": "#334155"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9.5,
+      "color": "#475569"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E2E8F0" } },
+            "radius": 8
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "fontColor": { "solid": { "color": "#1E3A5F" } },
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ]
+      }
+    }
+  }
+}

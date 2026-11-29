@@ -1,0 +1,9 @@
+IncomeQuartile,IncomeQuartileNum,OverTime,total_employees,leavers,attrition_rate,avg_monthly_income,retained,attrition_rate_pct,share_of_company_attrition_pct
+Q1 (Lowest),1,No,263,46,0.17490494296577946,2351.0,217,17.5,19.4
+Q1 (Lowest),1,Yes,106,62,0.5849056603773585,2362.0,44,58.5,26.2
+Q2 (Lower-Mid),2,No,270,27,0.1,3967.0,243,10.0,11.4
+Q2 (Lower-Mid),2,Yes,96,25,0.2604166666666667,3957.0,71,26.0,10.5
+Q3 (Upper-Mid),3,No,258,18,0.06976744186046512,6173.0,240,7.0,7.6
+Q3 (Upper-Mid),3,Yes,109,21,0.1926605504587156,6204.0,88,19.3,8.9
+Q4 (Highest),4,No,263,19,0.07224334600760456,13511.0,244,7.2,8.0
+Q4 (Highest),4,Yes,105,19,0.18095238095238095,13502.0,86,18.1,8.0

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Attrition Analysis &amp; Retention Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-badge">PBI</div>
+        <div>
+          <h1>Employee Attrition Analysis &amp; Retention Recommendations</h1>
+          <p class="subtitle">
+            1,470 Employee Records &bull; PostgreSQL + pandas + scikit-learn Logistic Regression (ROC-AUC 0.80, 64% Recall)
+          </p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="filtered-count-pill" class="pill-info">Showing 1,470 / 1,470 employees</span>
+        <button id="reset-filters-btn" class="btn-secondary" type="button">Reset Slicers</button>
+      </div>
+    </header>
+
+    <nav class="page-tabs" aria-label="Dashboard Pages">
+      <button class="tab-btn active" data-page="page-1" type="button">1. Executive Overview</button>
+      <button class="tab-btn" data-page="page-2" type="button">2. Overtime &amp; Pay Drivers</button>
+      <button class="tab-btn" data-page="page-3" type="button">3. Dept &amp; Role Heatmaps</button>
+      <button class="tab-btn" data-page="page-4" type="button">4. Predictive Risk Watchlist</button>
+      <button class="tab-btn" data-page="page-5" type="button">5. Retention ROI Simulator</button>
+    </nav>
+
+    <section class="slicer-bar" aria-label="Global Slicers">
+      <div class="slicer-group">
+        <label for="slicer-dept">Department</label>
+        <select id="slicer-dept">
+          <option value="ALL">All Departments</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="slicer-role">Job Role</label>
+        <select id="slicer-role">
+          <option value="ALL">All Roles</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="slicer-overtime">Overtime</label>
+        <select id="slicer-overtime">
+          <option value="ALL">All</option>
+          <option value="Yes">OverTime: Yes</option>
+          <option value="No">OverTime: No</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="slicer-quartile">Income Quartile</label>
+        <select id="slicer-quartile">
+          <option value="ALL">All Quartiles</option>
+          <option value="Q1 (Lowest)">Q1 (Lowest &le; $2,911)</option>
+          <option value="Q2 (Lower-Mid)">Q2 ($2,926&ndash;$4,908)</option>
+          <option value="Q3 (Upper-Mid)">Q3 ($4,930&ndash;$8,376)</option>
+          <option value="Q4 (Highest)">Q4 (Highest &ge; $8,380)</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="slicer-risk">ML Risk Tier</label>
+        <select id="slicer-risk">
+          <option value="ALL">All Tiers</option>
+          <option value="Critical">Critical (&ge; 70%)</option>
+          <option value="High">High (50&ndash;69%)</option>
+          <option value="Medium">Medium (30&ndash;49%)</option>
+          <option value="Low">Low (&lt; 30%)</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="slicer-status">Employment Status</label>
+        <select id="slicer-status">
+          <option value="ALL">All Staff (1,470)</option>
+          <option value="No">Active Only</option>
+          <option value="Yes">Historical Leavers Only</option>
+        </select>
+      </div>
+    </section>
+
+    <main class="dashboard-content">
+      <!-- PAGE 1: EXECUTIVE OVERVIEW -->
+      <section id="page-1" class="dashboard-page active">
+        <div class="kpi-grid cols-5" id="p1-kpis"></div>
+        <div class="visual-grid cols-2">
+          <article class="card">
+            <div class="card-header">
+              <h2>Attrition Rate by Department</h2>
+              <span class="card-hint">Click bar to slice Department</span>
+            </div>
+            <div id="p1-dept-chart" class="chart-box"></div>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h2>Early-Tenure Attrition Cliff (Years at Company)</h2>
+              <span class="card-hint">0&ndash;1 yr staff exit fastest</span>
+            </div>
+            <div id="p1-tenure-chart" class="chart-box"></div>
+          </article>
+        </div>
+        <div class="visual-grid cols-2">
+          <article class="card">
+            <div class="card-header">
+              <h2>Attrition Rate by Age Band</h2>
+              <span class="card-hint">Early-career flight risk</span>
+            </div>
+            <div id="p1-age-chart" class="chart-box"></div>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h2>Attrition by Business Travel &amp; Marital Status</h2>
+              <span class="card-hint">Operational mobility &amp; demographic profile</span>
+            </div>
+            <div id="p1-travel-chart" class="chart-box"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PAGE 2: OVERTIME & PAY DRIVERS -->
+      <section id="page-2" class="dashboard-page">
+        <div class="kpi-grid cols-4" id="p2-kpis"></div>
+        <div class="visual-grid cols-2">
+          <article class="card">
+            <div class="card-header">
+              <h2>Heatmap: Income Quartile &times; Overtime</h2>
+              <span class="card-hint">Click any cell to filter</span>
+            </div>
+            <div id="p2-quartile-ot-heatmap" class="heatmap-wrap"></div>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h2>Overtime Attrition Gap &amp; Leaver Contribution</h2>
+              <span class="card-hint">Workforce share vs leaver share</span>
+            </div>
+            <div id="p2-ot-share-chart" class="chart-box"></div>
+          </article>
+        </div>
+        <div class="visual-grid cols-1">
+          <article class="card">
+            <div class="card-header">
+              <h2>Overtime Penalty Across Monthly Income Quartiles (No OT vs Yes OT)</h2>
+              <span class="card-hint">Q1 suffers a +41.0 percentage-point jump under overtime</span>
+            </div>
+            <div id="p2-penalty-chart" class="chart-box"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PAGE 3: DEPARTMENT & ROLE HEATMAPS -->
+      <section id="page-3" class="dashboard-page">
+        <div class="visual-grid cols-2">
+          <article class="card">
+            <div class="card-header">
+              <h2>Job Role &times; Overtime Attrition Heatmap</h2>
+              <span class="card-hint">Sales Rep + OT reaches 66.7%</span>
+            </div>
+            <div id="p3-role-ot-heatmap" class="heatmap-wrap"></div>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h2>Job Satisfaction &times; Work-Life Balance Heatmap</h2>
+              <span class="card-hint">1 = Lowest rating, 4 = Highest rating</span>
+            </div>
+            <div id="p3-sat-wlb-heatmap" class="heatmap-wrap"></div>
+          </article>
+        </div>
+        <div class="visual-grid cols-1">
+          <article class="card">
+            <div class="card-header">
+              <h2>Attrition Rate &amp; Overtime Share by Job Role</h2>
+              <span class="card-hint">Click a role bar to filter</span>
+            </div>
+            <div id="p3-role-rank-chart" class="chart-box"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PAGE 4: PREDICTIVE RISK WATCHLIST -->
+      <section id="page-4" class="dashboard-page">
+        <div class="kpi-grid cols-4" id="p4-kpis"></div>
+        <div class="visual-grid cols-2">
+          <article class="card">
+            <div class="card-header">
+              <h2>Logistic Regression Holdout ROC Curve &amp; Risk Tier Validation</h2>
+              <span class="card-hint">Balanced class weights (20% test split)</span>
+            </div>
+            <div id="p4-roc-tier-box" class="chart-box"></div>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h2>Top Standardized Risk Drivers (Log-Odds Coefficients)</h2>
+              <span class="card-hint">Red = increases risk, Teal = protective</span>
+            </div>
+            <div id="p4-drivers-chart" class="chart-box"></div>
+          </article>
+        </div>
+        <article class="card">
+          <div class="card-header">
+            <h2>Active Employee Flight-Risk Watchlist (Currently Employed, Ranked by ML Risk)</h2>
+            <div class="table-controls">
+              <input id="watchlist-search" type="search" placeholder="Filter by ID or role..." />
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="p4-watchlist-table">
+              <thead>
+                <tr>
+                  <th>Emp #</th>
+                  <th>Department</th>
+                  <th>Job Role</th>
+                  <th>Income Quartile</th>
+                  <th>Monthly Income</th>
+                  <th>OverTime</th>
+                  <th>Tenure</th>
+                  <th>ML Risk</th>
+                  <th>Risk Tier</th>
+                  <th>Recommended Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- PAGE 5: RETENTION RECOMMENDATIONS & ROI -->
+      <section id="page-5" class="dashboard-page">
+        <div class="kpi-grid cols-4" id="p5-kpis"></div>
+
+        <article class="card simulator-panel">
+          <div class="card-header">
+            <h2>Policy What-If Simulator (Overtime Caps &amp; Lowest-Paid Quartile Pay Review)</h2>
+            <span class="card-hint">Adjust parameters to test conservative vs aggressive targets</span>
+          </div>
+          <div class="slider-grid">
+            <div class="slider-item">
+              <label for="sim-ot-eff">Overtime Cap Reduction Effectiveness: <strong id="sim-ot-eff-val">60%</strong></label>
+              <input id="sim-ot-eff" type="range" min="20" max="100" step="5" value="60" />
+              <small>Share of excess overtime attrition gap eliminated via workload caps</small>
+            </div>
+            <div class="slider-item">
+              <label for="sim-pay-lift">Q1 Pay Review Attrition Lift: <strong id="sim-pay-lift-val">5.0 pp</strong></label>
+              <input id="sim-pay-lift" type="range" min="0" max="12" step="0.5" value="5.0" />
+              <small>Additional retention improvement among Q1 (&le; $2,911/mo) staff from market pay review</small>
+            </div>
+            <div class="slider-item">
+              <label for="sim-rep-mult">Replacement Cost Benchmark: <strong id="sim-rep-mult-val">50%</strong> of Annual Salary</label>
+              <input id="sim-rep-mult" type="range" min="25" max="100" step="5" value="50" />
+              <small>Recruiting, onboarding &amp; ramp-up productivity loss per departure</small>
+            </div>
+          </div>
+        </article>
+
+        <div class="visual-grid cols-2">
+          <article class="card">
+            <div class="card-header">
+              <h2>Projected Avoided Annual Exits by Intervention Cohort</h2>
+              <span class="card-hint">Applies to currently active workforce</span>
+            </div>
+            <div id="p5-savings-chart" class="chart-box"></div>
+          </article>
+          <article class="card recommendations-card">
+            <div class="card-header">
+              <h2>Executive Retention Action Plan</h2>
+              <span class="card-hint">Grounded in SQL, EDA &amp; Logistic Regression</span>
+            </div>
+            <div class="rec-list">
+              <div class="rec-item urgent">
+                <h3>1. Enforce Overtime Caps &amp; Rebalance Shifts</h3>
+                <p>
+                  Overtime triples attrition (<strong>30.5% vs 10.4%</strong>). Cap consecutive overtime months and require manager sign-off above monthly thresholds &mdash; prioritizing the <strong>44 active Q1 + Overtime staff</strong> and high-burnout Sales Rep / Lab Tech teams.
+                </p>
+              </div>
+              <div class="rec-item warning">
+                <h3>2. Conduct a Targeted Pay Review for Lowest-Paid Quartile (Q1 &le; $2,911/mo)</h3>
+                <p>
+                  Q1 workers on overtime exit at <strong>58.5%</strong> (driving <strong>26.2%</strong> of all company attrition from 7.2% of headcount). Benchmark pay bands for the <strong>261 active Q1 employees</strong> and introduce base progression + compensatory time off.
+                </p>
+              </div>
+              <div class="rec-item info">
+                <h3>3. Operationalize Monthly ML Watchlist Stay Interviews</h3>
+                <p>
+                  Pair the balanced logistic regression watchlist (<strong>ROC-AUC 0.80, 64% leaver recall</strong>) with structured 90-day stay interviews for Critical/High-risk staff, prioritizing frequent travelers and first-year hires.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Intervention Segment Breakdown (Live Simulation)</h2>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="p5-segment-table">
+              <thead>
+                <tr>
+                  <th>Intervention Segment</th>
+                  <th>Active Staff</th>
+                  <th>Hist. Attrition</th>
+                  <th>Active High/Critical</th>
+                  <th>Avg Monthly Pay</th>
+                  <th>Baseline Est. Exits</th>
+                  <th>Avoided Exits</th>
+                  <th>Est. Gross Savings</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

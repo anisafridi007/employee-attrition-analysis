@@ -1,0 +1,5 @@
+InterventionSegment,total_employees,active_employees,historical_leavers,historical_attrition_pct,active_high_or_critical,avg_monthly_income,replacement_cost_per_exit_usd,baseline_expected_active_exits,projected_avoided_exits,projected_gross_savings_usd
+Priority 1: Q1 Pay Review + Overtime Cap,106,44,62,58.5,31,2362.0,14172.0,25.7,11.7,166219.0
+Priority 3: Overtime Cap & Workload Rebalance,310,245,65,21.0,101,7980.0,47880.0,51.4,17.4,832865.0
+Priority 2: Q1 Pay Review Only,263,217,46,17.5,50,2351.0,14106.0,38.0,5.4,76525.0
+Baseline: Non-Q1 & No Overtime,791,727,64,8.1,114,7859.0,47154.0,58.9,0.0,0.0

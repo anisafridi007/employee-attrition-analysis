@@ -1,0 +1,162 @@
+/* ============================================================================
+   Power BI DAX Measures — Employee Attrition Analysis & Retention Dashboard
+   Target Table: employees_enriched (from data/processed/employees_enriched.csv
+   or PostgreSQL view v_employees_enriched)
+   ============================================================================ */
+
+/* --- 1. Core Workforce & Attrition KPIs ---------------------------------- */
+
+Total Headcount =
+COUNTROWS ( employees_enriched )
+
+Total Leavers =
+SUM ( employees_enriched[AttritionFlag] )
+
+Active Employees =
+CALCULATE (
+    COUNTROWS ( employees_enriched ),
+    employees_enriched[Attrition] = "No"
+)
+
+Attrition Rate % =
+DIVIDE ( [Total Leavers], [Total Headcount], 0 )
+
+Workforce Overtime Share % =
+DIVIDE (
+    SUM ( employees_enriched[OverTimeFlag] ),
+    [Total Headcount],
+    0
+)
+
+Average Monthly Income =
+AVERAGE ( employees_enriched[MonthlyIncome] )
+
+Average Tenure (Years) =
+AVERAGE ( employees_enriched[YearsAtCompany] )
+
+
+/* --- 2. Overtime & Income Quartile Driver Measures ----------------------- */
+
+Overtime Attrition Rate % =
+CALCULATE (
+    [Attrition Rate %],
+    employees_enriched[OverTime] = "Yes"
+)
+
+Non-Overtime Attrition Rate % =
+CALCULATE (
+    [Attrition Rate %],
+    employees_enriched[OverTime] = "No"
+)
+
+Overtime Risk Multiplier =
+DIVIDE ( [Overtime Attrition Rate %], [Non-Overtime Attrition Rate %], 0 )
+
+Q1 Overtime Attrition Rate % =
+CALCULATE (
+    [Attrition Rate %],
+    employees_enriched[IncomeQuartileNum] = 1,
+    employees_enriched[OverTime] = "Yes"
+)
+
+Q1 Non-Overtime Attrition Rate % =
+CALCULATE (
+    [Attrition Rate %],
+    employees_enriched[IncomeQuartileNum] = 1,
+    employees_enriched[OverTime] = "No"
+)
+
+Share of All Leavers % =
+DIVIDE (
+    [Total Leavers],
+    CALCULATE ( [Total Leavers], ALL ( employees_enriched ) ),
+    0
+)
+
+
+/* --- 3. Predictive Risk Watchlist Measures (Logistic Regression) --------- */
+
+Active High or Critical Risk Staff =
+CALCULATE (
+    COUNTROWS ( employees_enriched ),
+    employees_enriched[Attrition] = "No",
+    employees_enriched[RiskTier] IN { "High", "Critical" }
+)
+
+Active Critical Risk Staff =
+CALCULATE (
+    COUNTROWS ( employees_enriched ),
+    employees_enriched[Attrition] = "No",
+    employees_enriched[RiskTier] = "Critical"
+)
+
+Average Predicted Risk % =
+AVERAGE ( employees_enriched[AttritionProb] )
+
+At-Risk Active Payroll Exposure ($) =
+CALCULATE (
+    SUM ( employees_enriched[AnnualIncome] ),
+    employees_enriched[Attrition] = "No",
+    employees_enriched[RiskTier] IN { "High", "Critical" }
+)
+
+
+/* --- 4. Conditional Formatting & Heatmap Helpers ------------------------- */
+
+Heatmap Cell Background Color =
+VAR Rate = [Attrition Rate %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Rate ), "#F8FAFC",
+        Rate >= 0.45, "#991B1B",
+        Rate >= 0.30, "#DC2626",
+        Rate >= 0.20, "#F59E0B",
+        Rate >= 0.12, "#FDE68A",
+        "#DCFCE7"
+    )
+
+Risk Tier Badge Color =
+VAR Tier = SELECTEDVALUE ( employees_enriched[RiskTier] )
+RETURN
+    SWITCH (
+        Tier,
+        "Critical", "#DC2626",
+        "High", "#D97706",
+        "Medium", "#3B82F6",
+        "Low", "#0D9488",
+        "#64748B"
+    )
+
+
+/* --- 5. Retention Policy Simulation Measures (What-If Parameters) -------- */
+/* Create disconnected What-If Parameters in Power BI:
+   - 'OT Cap Adoption %' (0% to 100%, default 65%)
+   - 'Replacement Cost % of Salary' (25% to 100%, default 50%) */
+
+Projected Avoided Exits =
+SUMX (
+    retention_policy_impact,
+    retention_policy_impact[projected_avoided_exits]
+)
+
+Projected Replacement Savings ($) =
+SUMX (
+    retention_policy_impact,
+    retention_policy_impact[projected_gross_savings_usd]
+)
+
+Q1 Active Target Headcount =
+CALCULATE (
+    COUNTROWS ( employees_enriched ),
+    employees_enriched[Attrition] = "No",
+    employees_enriched[IncomeQuartileNum] = 1
+)
+
+Q1 + Overtime Active Priority Cohort =
+CALCULATE (
+    COUNTROWS ( employees_enriched ),
+    employees_enriched[Attrition] = "No",
+    employees_enriched[IncomeQuartileNum] = 1,
+    employees_enriched[OverTime] = "Yes"
+)
